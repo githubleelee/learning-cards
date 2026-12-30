@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>碎片学习卡</title>
+<script>
+  // 要在样式表之前定好配色，否则打开时会先闪一下默认配色
+  try {
+    if (localStorage.getItem('theme') === 'mono') document.documentElement.dataset.theme = 'mono';
+  } catch {}
+</script>
+<link rel="stylesheet" href="/katex-0.19.4/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <p class="placeholder" id="placeholder" hidden><span aria-hidden="true"># </span>占位内容 · 之后会换成正式的演示数据</p>
+  <p class="notice" id="notice" role="status">正在加载……</p>
+
+  <section class="screen" id="home" hidden>
+    <main class="scroll">
+      <header class="home-head">
+        <h1 class="brand"><span aria-hidden="true">~/</span>碎片学习卡</h1>
+        <button type="button" class="plain" id="open-settings">设置</button>
+      </header>
+      <div class="panel">
+        <h2 id="topic"></h2>
+        <p class="position" id="position"></p>
+        <p class="all-done" id="all-done" hidden></p>
+        <button type="button" class="primary" id="start">开始学</button>
+      </div>
+      <button type="button" class="wide" id="open-practice" hidden><span class="accent" aria-hidden="true">&gt; </span>小练习<span class="accent" id="practice-step"></span></button>
+      <button type="button" class="wide" id="open-wrong"><span class="accent" aria-hidden="true">&gt; </span>错题本</button>
+      <button type="button" class="wide" id="open-outline"><span class="accent" aria-hidden="true">&gt; </span>大纲</button>
+      <button type="button" class="wide" id="open-import"><span class="accent" aria-hidden="true">&gt; </span>导入资料</button>
+    </main>
+  </section>
+
+  <section class="screen" id="settings" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-settings" aria-label="返回首页">←</button>
+      <h1 id="settings-title" tabindex="-1">设置</h1>
+    </header>
+    <main class="scroll">
+      <fieldset>
+        <legend class="label"><span aria-hidden="true"># </span>配色</legend>
+        <label class="choice"><input type="radio" name="theme" value="terminal">终端（深色）</label>
+        <label class="choice"><input type="radio" name="theme" value="mono">黑白（浅色）</label>
+      </fieldset>
+    </main>
+  </section>
+
+  <section class="screen" id="outline" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-outline" aria-label="返回首页">←</button>
+      <h1 id="outline-title" tabindex="-1">大纲</h1>
+    </header>
+    <main class="scroll">
+      <h2 id="outline-topic"></h2>
+      <div class="legend">
+        <span><i class="state untouched" aria-hidden="true"></i>未接触</span>
+        <span><i class="state learning" aria-hidden="true"></i>学习中</span>
+        <span><i class="state mastered" aria-hidden="true"></i>已掌握</span>
+        <span><i class="state shaky" aria-hidden="true"></i>需巩固</span>
+      </div>
+      <p class="tip">点开一节就能学，学过的可以重看。</p>
+      <div id="chapters"></div>
+    </main>
+  </section>
+
+  <section class="screen" id="import" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-import" aria-label="返回首页">←</button>
+      <h1 id="import-title" tabindex="-1">导入资料</h1>
+    </header>
+    <main class="scroll">
+      <p id="import-message" hidden></p>
+      <div id="import-form" hidden>
+        <label class="label" for="import-file"><span aria-hidden="true"># </span>选一份资料（PDF、txt 或 md）</label>
+        <input type="file" id="import-file" accept=".pdf,.txt,.md">
+        <label class="label" for="import-pages"><span aria-hidden="true"># </span>页码范围</label>
+        <input type="text" id="import-pages" autocomplete="off" aria-describedby="import-hint">
+        <p class="hint" id="import-hint">留空就是全部，例如 2-15,49-57</p>
+        <button type="button" class="secondary" id="read-file">读取资料</button>
+      </div>
+      <div id="draft" tabindex="-1"></div>
+      <div id="imported"></div>
+    </main>
+  </section>
+
+  <section class="screen" id="practice" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-practice" aria-label="返回首页">←</button>
+      <h1 id="practice-title" tabindex="-1">小练习</h1>
+    </header>
+    <main class="scroll">
+      <p id="practice-at"></p>
+    </main>
+    <footer class="actions">
+      <button type="button" class="primary" id="resume">接着做</button>
+      <button type="button" class="secondary" id="redo">换一组</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="study" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="exit" aria-label="退出本节">×</button>
+      <div class="track" id="track" aria-hidden="true"><div id="bar"></div></div>
+      <span class="count" id="count"></span>
+    </header>
+    <main class="scroll" id="card"></main>
+    <footer class="actions">
+      <button type="button" class="primary" id="next"></button>
+    </footer>
+  </section>
+
+  <section class="screen" id="end" hidden>
+    <main class="scroll">
+      <h1 class="label" id="end-title" tabindex="-1"><span aria-hidden="true"># </span>本节要点</h1>
+      <ol id="summary"></ol>
+    </main>
+    <footer class="actions">
+      <button type="button" class="primary" id="again"></button>
+      <button type="button" id="drill">做一组练习</button>
+      <button type="button" class="secondary" id="back">回到首页</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="result" hidden>
+    <main class="scroll">
+      <h1 class="label" id="result-title" tabindex="-1"><span aria-hidden="true"># </span>这组练习</h1>
+      <p id="score"></p>
+      <h2 class="label"><span aria-hidden="true"># </span>涉及的概念</h2>
+      <div id="concepts"></div>
+    </main>
+    <footer class="actions">
+      <button type="button" class="primary" id="home-again">回到首页</button>
+      <button type="button" class="secondary" id="see-wrong">看错题本</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="wrong" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-wrong" aria-label="返回首页">←</button>
+      <h1 id="wrong-title" tabindex="-1">错题本</h1>
+    </header>
+    <main class="scroll">
+      <p id="wrong-empty" hidden>这里还没有题。答错的题会自动放进来。</p>
+      <p class="tip" id="wrong-hint" hidden>点开一道题，看当时选的答案和解析。</p>
+      <div id="wrong-list"></div>
+    </main>
+  </section>
+
+  <section class="screen" id="detail" hidden>
+    <header class="topbar">
+      <button type="button" class="exit" id="close-detail" aria-label="返回错题本">←</button>
+    </header>
+    <main class="scroll" id="detail-body"></main>
+    <footer class="actions">
+      <button type="button" class="primary" id="retry">重练这道题</button>
+      <button type="button" class="secondary" id="read">看讲解卡</button>
+    </footer>
+  </section>
+
+  <p class="error" id="error" role="alert" hidden></p>
+</div>
+<script src="/katex-0.19.4/katex.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

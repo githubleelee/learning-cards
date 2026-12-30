@@ -1,0 +1,6 @@
+__pycache__/
+图片/
+data/
+# 真实导入的结果里有课件原文
+runs/
+dist/

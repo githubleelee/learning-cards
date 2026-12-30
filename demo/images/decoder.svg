@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dec" viewBox="0 0 350 664" text-anchor="middle" fill="currentColor">
+<style>.dec text{font:16px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.dec .s{font-size:13px}.dec .v{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}.dec .s .v{font-size:15px}</style>
+<defs><marker id="dec-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect x="4" y="112" width="250" height="480" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+<g fill="none" stroke="currentColor"><rect x="44" y="2" width="192" height="36" rx="4"/><rect x="44" y="58" width="192" height="36" rx="4"/><rect x="44" y="160" width="192" height="68" rx="4"/><rect x="44" y="250" width="192" height="34" rx="4"/><rect x="44" y="318" width="192" height="68" rx="4"/><rect x="44" y="408" width="192" height="34" rx="4"/><rect x="44" y="472" width="192" height="50" rx="4"/><rect x="44" y="544" width="192" height="34" rx="4"/><rect x="44" y="612" width="192" height="50" rx="4"/><rect x="272" y="314" width="74" height="76" rx="4"/>
+<g marker-end="url(#dec-arrow)"><path d="M140 38V56"/><path d="M140 94V158"/><path d="M140 228V248"/><path d="M140 284V316"/><path d="M140 386V406"/><path d="M140 442V470"/><path d="M140 522V542"/><path d="M140 578V610"/><path d="M272 352H238"/><path d="M140 146H26V267H42"/><path d="M140 300H26V425H42"/><path d="M140 458H26V561H42"/></g></g>
+<circle cx="140" cy="146" r="3"/><circle cx="140" cy="300" r="3"/><circle cx="140" cy="458" r="3"/>
+<text x="140" y="26">目标序列（右移一位）</text>
+<text x="140" y="82">嵌入 + 位置编码</text>
+<text x="246" y="134" text-anchor="end" class="s">解码器层 × N</text>
+<text x="140" y="182">因果自注意力</text><text x="140" y="201" class="s">多头，下三角掩码</text><text x="140" y="219" class="s">只看当前位置及左侧</text>
+<text x="140" y="273">Add &amp; Norm</text>
+<text x="154" y="307" class="s"><tspan class="v">Q</tspan></text>
+<text x="140" y="340">交叉注意力</text><text x="140" y="360" class="s"><tspan class="v">Q</tspan> 来自解码器</text><text x="140" y="378" class="s"><tspan class="v">K</tspan>、<tspan class="v">V</tspan><tspan dx="3"> 来自编码器</tspan></text>
+<text x="140" y="431">Add &amp; Norm</text>
+<text x="140" y="493">前馈网络 FFN</text><text x="140" y="513" class="s">逐位置：两层线性 + 激活</text>
+<text x="140" y="567">Add &amp; Norm</text>
+<text x="15" class="s"><tspan x="15" y="204">残</tspan><tspan x="15" y="222">差</tspan></text>
+<text x="15" class="s"><tspan x="15" y="360">残</tspan><tspan x="15" y="378">差</tspan></text>
+<text x="15" class="s"><tspan x="15" y="507">残</tspan><tspan x="15" y="525">差</tspan></text>
+<text x="140" y="633">词表投影</text><text x="140" y="653" class="s">得到 logits</text>
+<text x="309" y="338">编码器</text><text x="309" y="358">输出</text><text x="309" y="379" class="s">作 <tspan class="v">K</tspan>、<tspan class="v">V</tspan></text>
+</svg>

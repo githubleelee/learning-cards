@@ -4,8 +4,6 @@
 
 learning-cards: a local-first web app for micro-learning in short breaks. Turn PDF, txt, or Markdown notes into 3–5 card lessons with practice quizzes, a pressure-free wrong-answer book, and color-coded mastery tracking. Runs on the Python standard library alone in demo mode.
 
-> 代码正在整理，近日上传；目前仓库里先放说明和截图。
-
 <p align="center">
   <img src="docs/screenshots/home.png" width="165" alt="首页">
   <img src="docs/screenshots/card.png" width="165" alt="带公式的讲解卡">
